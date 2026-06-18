@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Azure | Premium Phoenix Pool Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #f9f7f3;
+            --text-primary: #1a1a1a;
+            --text-secondary: #5e5e5e;
+            --accent-blue: #2c5282;
+        }
+        body {
+            background-color: var(--bg-paper);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, .font-serif {
+            font-family: 'DM Serif Display', serif;
+            letter-spacing: -0.02em;
+        }
+        .pill {
+            border-radius: 9999px;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-blur: 12px;
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 100%);
+        }
+        /* Cosmos-style fade in */
+        .reveal {
+            opacity: 0;
+            filter: blur(8px);
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Sticky Navigation -->
+    <header class="fixed top-0 w-full z-50 px-6 py-4 pointer-events-none">
+        <nav class="max-w-7xl mx-auto flex justify-between items-center pointer-events-auto">
+            <div class="flex items-center gap-2 bg-white/90 border border-black/5 p-1 px-4 pill shadow-sm">
+                <div class="w-6 h-6 bg-blue-600 pill flex items-center justify-center">
+                    <div class="w-2 h-2 bg-white pill"></div>
+                </div>
+                <span class="font-medium tracking-tight uppercase text-sm">Azure</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-6 bg-white/90 border border-black/5 p-1 px-6 pill shadow-sm">
+                <a href="#services" class="text-sm font-medium hover:text-blue-600 transition-colors">Services</a>
+                <a href="#testimonials" class="text-sm font-medium hover:text-blue-600 transition-colors">Client Story</a>
+                <a href="#cities" class="text-sm font-medium hover:text-blue-600 transition-colors">Coverage</a>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="tel:6025550123" class="bg-white border border-black/10 pill px-5 py-2.5 text-sm font-medium hover:bg-gray-50 transition-all pointer-events-auto">
+                    Call
+                </a>
+                <a href="#quote" class="bg-black text-white pill px-5 py-2.5 text-sm font-medium hover:bg-gray-800 transition-all pointer-events-auto">
+                    Get Quote
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Full Screen Hero -->
+    <section class="relative h-screen w-full overflow-hidden">
+        <!-- Sun-drenched pool background -->
+        <img src="https://images.unsplash.com/photo-1562184552-997c461abbe6?auto=format&fit=crop&q=80&w=2000" 
+             alt="Crystal clear pool in Phoenix at golden hour" 
+             class="absolute inset-0 w-full h-full object-cover scale-105 animate-pulse-slow" 
+             style="animation: grow 20s infinite alternate;" />
+        <div class="absolute inset-0 hero-gradient"></div>
+
+        <div class="relative max-w-7xl mx-auto h-full px-6 flex flex-col md:flex-row items-center justify-center gap-12 pt-20">
+            <!-- Headline -->
+            <div class="flex-1 text-white text-center md:text-left">
+                <h1 class="text-5xl md:text-8xl leading-tight mb-6">
+                    Desert light,<br/><span class="italic text-blue-200">crystal</span> water.
+                </h1>
+                <p class="text-lg md:text-xl text-white/80 max-w-md leading-relaxed">
+                    The gold standard of pool care for Phoenix homeowners. Licensed, automated, and impeccably clean.
+                </p>
+            </div>
+
+            <!-- Instant Quote Form -->
+            <div id="quote" class="w-full max-w-md glass p-8 rounded-[40px] shadow-2xl reveal active">
+                <h3 class="text-2xl font-serif mb-6 text-center">Instant Quote</h3>
+                <form class="space-y-4">
+                    <input type="text" placeholder="Full Name" class="w-full pill border-none bg-gray-100/50 px-6 py-4 text-sm focus:ring-2 focus:ring-blue-500 transition-all" />
+                    <input type="email" placeholder="Email Address" class="w-full pill border-none bg-gray-100/50 px-6 py-4 text-sm focus:ring-2 focus:ring-blue-500 transition-all" />
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="Zip Code" class="w-full pill border-none bg-gray-100/50 px-6 py-4 text-sm focus:ring-2 focus:ring-blue-500 transition-all" />
+                        <select class="w-full pill border-none bg-gray-100/50 px-6 py-4 text-sm focus:ring-2 focus:ring-blue-500 transition-all appearance-none">
+                            <option>Weekly Service</option>
+                            <option>Repair</option>
+                            <option>Acid Wash</option>
+                        </select>
+                    </div>
+                    <button class="w-full bg-blue-600 text-white pill py-4 font-semibold hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/30">
+                        View Pricing
+                    </button>
+                    <p class="text-[10px] text-center text-gray-500 uppercase tracking-widest mt-4">Safe & Secure HTTPS</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="py-12 bg-white border-y border-black/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center md:justify-between items-center gap-8 opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-700">
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg>
+                <span class="text-xs font-semibold uppercase tracking-widest">Licensed ROC #33412</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg>
+                <span class="text-xs font-semibold uppercase tracking-widest">$2M Insured</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg>
+                <span class="text-xs font-semibold uppercase tracking-widest">Background Checked</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path></svg>
+                <span class="text-xs font-semibold uppercase tracking-widest">NSPF Certified</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid (Cosmos-style) -->
+    <section id="services" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-6xl text-center mb-20 reveal">Pure water, no effort.</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="group reveal">
+                    <div class="aspect-[4/5] overflow-hidden rounded-[32px] mb-6 shadow-sm group-hover:shadow-xl transition-all duration-500">
+                        <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Weekly Pool Cleaning" />
+                    </div>
+                    <h4 class="text-xl font-medium mb-2 px-4">Weekly Wellness</h4>
+                    <p class="text-sm text-gray-500 px-4 leading-relaxed">Full chemistry balancing, surface skimming, and debris removal every single week.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group reveal" style="transition-delay: 0.1s;">
+                    <div class="aspect-[4/5] overflow-hidden rounded-[32px] mb-6 shadow-sm group-hover:shadow-xl transition-all duration-500">
+                        <img src="https://images.unsplash.com/photo-1622204907409-f64f69324089?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Pool Equipment Repair" />
+                    </div>
+                    <h4 class="text-xl font-medium mb-2 px-4">Technical Repair</h4>
+                    <p class="text-sm text-gray-500 px-4 leading-relaxed">Expert pump, heater, and filter maintenance using the latest energy-efficient tech.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group reveal" style="transition-delay: 0.2s;">
+                    <div class="aspect-[4/5] overflow-hidden rounded-[32px] mb-6 shadow-sm group-hover:shadow-xl transition-all duration-500">
+                        <img src="https://images.unsplash.com/photo-1584622781564-1d9876a13398?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Green Pool Recovery" />
+                    </div>
+                    <h4 class="text-xl font-medium mb-2 px-4">Recovery & Storm Prep</h4>
+                    <p class="text-sm text-gray-500 px-4 leading-relaxed">Monsoon cleanup and algae removal. We bring pools back from the brink in 48 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section id="testimonials" class="py-32 bg-white/50">
+        <div class="max-w-7xl mx-auto px-6 overflow-hidden">
+            <h2 class="text-4xl text-center mb-16 reveal">Trusted in the Valley</h2>
+            <div class="flex gap-6 animate-scroll pointer-events-none">
+                <!-- Testimonial 1 -->
+                <div class="min-w-[320px] md:min-w-[450px] p-10 bg-white border border-black/5 rounded-[40px] shadow-sm">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://i.pravatar.cc/100?u=sarah" class="w-12 h-12 pill" alt="Sarah J." />
+                        <div>
+                            <p class="font-semibold text-sm">Sarah Jenkins</p>
+                            <p class="text-xs text-gray-400">Scottsdale, AZ</p>
+                        </div>
+                    </div>
+                    <p class="text-lg italic leading-relaxed">"Azure completely transformed our backyard experience. We used to worry about the chemistry every weekend, now we just jump in."</p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="min-w-[320px] md:min-w-[450px] p-10 bg-white border border-black/5 rounded-[40px] shadow-sm">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://i.pravatar.cc/100?u=mike" class="w-12 h-12 pill" alt="Mike R." />
+                        <div>
+                            <p class="font-semibold text-sm">Michael Ross</p>
+                            <p class="text-xs text-gray-400">Gilbert, AZ</p>
+                        </div>
+                    </div>
+                    <p class="text-lg italic leading-relaxed">"Their technician is professional and always leaves a digital report with photos. Highly recommend for luxury builds."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local SEO City Grid -->
+    <section id="cities" class="py-32 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-4 block">Serving the Valley</span>
+            <h2 class="text-4xl md:text-6xl mb-12">Your Local Experts</h2>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="#" class="pill bg-white border border-black/5 px-8 py-4 text-sm font-medium hover:border-blue-600 transition-all">Scottsdale</a>
+                <a href="#" class="pill bg-white border border-black/5 px-8 py-4 text-sm font-medium hover:border-blue-600 transition-all">Paradise Valley</a>
+                <a href="#" class="pill bg-white border border-black/5 px-8 py-4 text-sm font-medium hover:border-blue-600 transition-all">Phoenix</a>
+                <a href="#" class="pill bg-white border border-black/5 px-8 py-4 text-sm font-medium hover:border-blue-600 transition-all">Gilbert</a>
+                <a href="#" class="pill bg-white border border-black/5 px-8 py-4 text-sm font-medium hover:border-blue-600 transition-all">Mesa</a>
+                <a href="#" class="pill bg-white border border-black/5 px-8 py-4 text-sm font-medium hover:border-blue-600 transition-all">Chandler</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-20 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 border-t border-black/5 pt-20">
+            <div class="col-span-2">
+                <h3 class="text-3xl font-serif mb-6 italic">Azure.</h3>
+                <p class="text-gray-500 max-w-sm">Premium pool maintenance for the Arizona lifestyle. Designed for clarity, reliability, and peace of mind.</p>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold uppercase mb-6 tracking-widest">Connect</h4>
+                <div class="flex flex-col gap-4 text-sm text-gray-500">
+                    <a href="#" class="hover:text-black">Instagram</a>
+                    <a href="#" class="hover:text-black">X (Twitter)</a>
+                    <a href="#" class="hover:text-black">Facebook</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold uppercase mb-6 tracking-widest">Legal</h4>
+                <div class="flex flex-col gap-4 text-sm text-gray-500">
+                    <a href="#" class="hover:text-black">Terms</a>
+                    <a href="#" class="hover:text-black">Privacy</a>
+                    <a href="#" class="hover:text-black">ROC #33412</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Call Button -->
+    <div class="fixed bottom-6 inset-x-6 z-50 md:hidden">
+        <a href="tel:6025550123" class="flex items-center justify-center gap-3 w-full bg-blue-600 text-white pill py-5 font-bold shadow-2xl shadow-blue-500/40">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.477 17.514c-1.503 1.503-4.664 2.898-9.055-1.493-4.392-4.391-2.997-7.552-1.494-9.055l1.018-1.018c.551-.551 1.442-.551 1.993 0l1.414 1.414c.551.551.551 1.442 0 1.993l-.382.382c-.116.116-.145.291-.072.438.455.918 1.116 1.761 1.956 2.503.841.742 1.83 1.341 2.87 1.733.148.066.323.037.438-.072l.382-.382c.551-.551 1.442-.551 1.993 0l1.414 1.414c.551.551.551 1.442 0 1.993l-1.018 1.018z"></path></svg>
+            Call for Service
+        </a>
+    </div>
+
+    <script>
+        // Simple scroll reveal
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
